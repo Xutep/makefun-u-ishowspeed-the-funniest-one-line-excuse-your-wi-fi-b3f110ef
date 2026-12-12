@@ -14,7 +14,10 @@ EXCUSE = (
 def main() -> None:
     assert 1 <= len(EXCUSE) <= 200
     assert "\n" not in EXCUSE
-    out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
+    out_dir = Path(
+        os.environ.get("MAKEFUN_OUTPUT_DIR")
+        or os.environ.get("OUTPUT_DIR", "/output")
+    )
     try:
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "entry.txt").write_text(EXCUSE, encoding="utf-8")
